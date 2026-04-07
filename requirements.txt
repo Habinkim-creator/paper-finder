@@ -1,0 +1,3 @@
+pdfplumber
+anthropic
+python-dotenv
