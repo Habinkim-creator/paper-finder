@@ -78,6 +78,27 @@ Flags can be combined:
 ./run.sh --goal "causal inference in observational studies" --top 3 --output top3.md --no-rename
 ```
 
+### Local model
+
+You can skip the Anthropic API entirely and run all model calls through a local [Ollama](https://ollama.com) instance. Ollama must already be installed and running (`ollama serve`).
+
+**Run with a local model (defaults to `llama3`):**
+```bash
+python paper_finder.py --goal "plasma initiation" --local --model llama3
+```
+
+**Choose a different local model:**
+```bash
+python paper_finder.py --goal "plasma initiation" --local --model mistral
+```
+
+**List models you have pulled in Ollama:**
+```bash
+python paper_finder.py --local-model-list
+```
+
+When `--local` is set, `ANTHROPIC_API_KEY` is not required and is never read.
+
 ## Papers Folder
 
 Drop your PDF files into the `papers/` folder before running. Subfolders are supported — the tool scans recursively, so you can organise papers into subdirectories however you like.
